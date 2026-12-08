@@ -523,7 +523,7 @@ function teamFoesLabel(k, against) {
  const D = API().D;
  if (against === 'all') return 'everyone at this stop';
  if (against === 'leg') return 'the legendary encounters (their own-type moves assumed)';
- const x = D.battles[against]; return x ? `${x.n} (${x.c})` : '';
+ const x = D.battles[against]; return x ? `${x.n}${x.sub ? ' ' + x.sub : ''} (${x.c})` : '';
 }
 function renderTeam(k) {
  const row = document.getElementById('step-' + k), p = row.querySelector('.tpanel'), btn = row.querySelector('.teambtn');
