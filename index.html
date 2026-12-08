@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battle Guide for Your BB2 Team · Boundless Black 2</title>
+<meta name="description" content="Every trainer battle in Pokémon Boundless Black 2 (Challenge Mode), in route order from Aspertia City to the post-game, with full teams, level caps and a team checker for your own six.">
+<meta property="og:title" content="Battle Guide for Your BB2 Team">
+<meta property="og:description" content="All 771 Challenge Mode battles in route order, with teams, level caps, legendary encounters and a checker that matches your team against each stop.">
+<meta property="og:type" content="website">
+<meta name="author" content="prairwillow">
+<meta name="theme-color" content="#15171c">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trainer's field ledger: practical, dense, calm; every fight one click away.
+   IDEA: the printed route card from an old strategy guide, ruled like a table, with fold-out team sheets.
+   PICTURE: the route table itself, opening at the top under a modest title; teams fold out under their stop.
+   COLOUR and TYPE: Black 2 ink-black bands, white sheet, Kyurem ice-blue for focus; type colours do the rest. Rubik for headings and chips, Inter for text.
+   LAYOUT: ruled grid (# | where | battles | cap) that stacks below 720px; sticky control bar; sections as black bands. */
+/* Dark only (the author's choice, 2026-12-08): color-scheme:dark makes every light-dark() below take its dark value. */
+:root{color-scheme:dark;
+ --bg:light-dark(#ffffff,#101216);--ink:light-dark(#17191e,#e9ecf1);--mute:light-dark(#5b6170,#a2a9b7);
+ --rule:light-dark(#dfe2e8,#2a2e37);--band:#15171c;--bandink:#f3f5f8;--ice:light-dark(#1477b8,#6cc4f2);
+ --chip:light-dark(#f2f4f7,#1b1e25);--chipb:light-dark(#cdd2db,#363b46);--boss:light-dark(#17191e,#e9ecf1);--bossink:light-dark(#fff,#101216);
+ --gym:light-dark(#f4f8fc,#141a22);--panel:light-dark(#f7f8fa,#171a20);--card:light-dark(#fff,#1d2028)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.chip,.tabs button,.ctl{font-family:Rubik,system-ui,sans-serif}
+html{scroll-padding-top:120px}
+a{color:var(--ice)}
+header.top{background:var(--band);color:var(--bandink);padding:28px max(5vw,16px) 22px}
+header.top h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:700;text-wrap:balance}
+header.top p{margin:10px 0 0;max-width:70ch;color:#c4cad6}
+header.top .meta{font-size:14px;color:#9ea6b5}
+header.top .credit{margin:12px 0 16px;padding-bottom:14px;border-bottom:1px solid #2a2e37;font-size:14px;color:#aeb5c2}
+header.top .tagline{margin:0;font:700 clamp(18px,2.1vw,22px)/1.25 Rubik,sans-serif;color:var(--bandink)}
+header.top .credit p{margin:0;max-width:none;color:inherit}
+header.top .credit .by{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font:500 15px Rubik,sans-serif}
+header.top .credit .by b{color:var(--bandink)}
+header.top .credit .links{display:inline-flex;flex-wrap:wrap;gap:6px 8px}
+header.top .credit .links a,header.top .credit .dc{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border:1px solid #3a404c;border-radius:8px;font:500 14px Rubik,sans-serif;color:#e9ecf1;background:none;text-decoration:none;cursor:pointer}
+header.top .credit .links a:hover,header.top .credit .dc:hover{border-color:#7cc8f5}
+header.top .credit .links a:focus-visible,header.top .credit .dc:focus-visible{outline:3px solid #7cc8f5;outline-offset:2px}
+header.top .credit .thanks{margin-top:6px}
+header.top .credit .thanks a,header.top .credit .rec a{color:#7cc8f5}
+header.top .credit .rec{margin-top:6px}
+header.top .credit .rtag{display:inline-block;font:600 11.5px Rubik,sans-serif;padding:1px 7px;border-radius:5px;margin-right:6px;vertical-align:1px;background:#183424;color:#8fe0a8}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--chipb);border-radius:10px;overflow:hidden}
+.seg button{font:500 14px Rubik,sans-serif;background:none;color:var(--ink);border:0;padding:0 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--boss);color:var(--bossink)}
+.ctl{font-size:14px;display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--ice)}
+.search{flex:1 1 220px;max-width:340px}
+.search input{width:100%;font:16px Inter,sans-serif;padding:9px 12px;border:1px solid var(--chipb);border-radius:10px;background:var(--bg);color:var(--ink)}
+.jump{display:flex;gap:6px 16px;overflow-x:auto;padding:8px max(5vw,16px);font:500 14px Rubik,sans-serif;border-bottom:1px solid var(--rule)}
+.jump a{flex:none;text-decoration:none;padding:4px 0}
+#count{font-size:14px;color:var(--mute)}
+main{padding:0 0 48px}
+section h2{margin:0;background:var(--band);color:var(--bandink);font-size:clamp(20px,2.4vw,26px);padding:14px max(5vw,16px)}
+.grid{padding:0 max(5vw,16px)}
+.head,.row{display:grid;grid-template-columns:58px minmax(0,2.2fr) minmax(0,5fr) 56px;column-gap:16px}
+.head{font:500 13px Rubik,sans-serif;color:var(--mute);padding:10px 0 6px;border-bottom:2px solid var(--ink)}
+.row{padding:14px 0;border-bottom:1px solid var(--rule)}
+.row.gym{background:var(--gym);box-shadow:-100vmax 0 0 var(--gym),100vmax 0 0 var(--gym)}
+.num{font:700 20px Rubik,sans-serif;color:var(--mute);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.teambtn{font:600 12.5px Rubik,sans-serif;min-height:34px;padding:0 9px;border-radius:8px;border:1px solid var(--ice);background:none;color:var(--ice);cursor:pointer}
+.teambtn[aria-expanded=true]{background:var(--ice);color:var(--bg)}
+.teambtn:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.tpanel{grid-column:1/-1;margin-top:12px;background:var(--panel);border:1px solid var(--ice);border-radius:12px;padding:14px}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.against{font:500 14px Rubik,sans-serif;display:inline-flex;gap:6px;align-items:center;color:var(--mute)}
+.against select{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border-radius:9px;border:1px solid var(--chipb);background:var(--bg);color:var(--ink);max-width:280px}
+.tsum{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--rule);font-size:14px}
+.tsum .ln+.ln{margin-top:5px}
+.k{display:inline-block;font:600 11.5px Rubik,sans-serif;padding:1px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.k.ok{background:light-dark(#dff3e4,#183424);color:light-dark(#1d6b35,#8fe0a8)}
+.k.bad{background:light-dark(#fbe3e3,#3a1c1f);color:light-dark(#a3262d,#ff9da2)}
+.k.warn{background:light-dark(#fdf0d5,#3a2e14);color:light-dark(#8a5a00,#f5c46a)}
+.mbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(min-width:860px){.mbtns{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:520px){.mbtns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--chipb);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.mbtn .mnm{font:700 15px Rubik,sans-serif}
+.mbtn .ty2{margin:0;flex-wrap:wrap}.mbtn .tpl{margin:0}
+.mbtn .mvd{font:500 12.5px Rubik,sans-serif}
+.mbtn[aria-expanded=true]{border-color:var(--ice);outline:2px solid var(--ice);outline-offset:0}
+.mbtn:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.tcard{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:14px}
+.tcard.solo{margin-top:10px;border-color:var(--ice)}
+@media(min-width:900px){.tcard.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:22px}
+ .tcard.split .th{grid-column:1/-1}.tcard.split .here{margin-bottom:0;border-bottom:0}.tcard.split .tfacts{align-self:start;margin-top:8px;padding-top:8px;border-top:1px solid var(--rule)}}
+.th{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.th h5{margin:0;font:700 16px Rubik,sans-serif}
+.ty2{display:flex;gap:4px;margin-top:3px}
+.tpl{display:inline-flex;align-items:center;gap:4px;font:500 11.5px Rubik,sans-serif;font-style:normal;padding:1px 7px;border-radius:5px;color:#fff;background:var(--c);margin:0 4px 4px 0;white-space:nowrap}
+.tpl small{font-size:10.5px;opacity:.92}
+.here{margin:8px 0;padding:8px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.here .ln{margin:5px 0}
+.here small,.tsum small{color:var(--mute)}
+.verdict{font:500 14px Rubik,sans-serif}
+.v-strong b{color:light-dark(#1d6b35,#8fe0a8)}.v-good b{color:var(--ice)}.v-trades b{color:light-dark(#8a5a00,#f5c46a)}.v-risky b{color:light-dark(#a3262d,#ff9da2)}.v-situational b{color:light-dark(#8a5a00,#f5c46a)}
+.care ul{margin:4px 0 0;padding-left:18px}.care li{margin:2px 0}
+.tfacts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 0}
+.tfacts dt{color:var(--mute);font-size:13px;padding-top:1px}.tfacts dd{margin:0}
+.mvs{display:flex;flex-direction:column;gap:2px}
+.mvp{display:flex;align-items:center;flex-wrap:wrap}.mvp .tpl{margin-bottom:0}.mvp small{color:var(--mute);margin-left:6px;font-size:12px}
+.mvp.bad{color:light-dark(#a3262d,#ff9da2)}
+.dim{color:var(--mute)}
+details.more{display:inline}details.more summary{display:inline;cursor:pointer;color:var(--ice);font-size:13px}
+details.more[open]{display:block}
+.pbtn.mega[aria-pressed=true]{background:var(--boss);color:var(--bossink);border-color:var(--boss)}
+.pbtn.primary{background:var(--ice);color:var(--bg);border-color:var(--ice)}
+dialog.teamdlg{width:min(1040px,96vw);max-height:92vh;border:1px solid var(--rule);border-radius:14px;background:var(--bg);color:var(--ink);padding:16px}
+dialog.teamdlg::backdrop{background:rgba(0,0,0,.55)}
+.eform h4{margin:0;font:700 20px Rubik,sans-serif}.eform>p{margin:4px 0 0;font-size:14px}
+.eslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin-top:10px}
+.eslot{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin:0;display:grid;gap:6px}
+.eslot legend{font:600 13px Rubik,sans-serif;color:var(--mute);padding:0 4px}
+.eslot label{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.eslot input,.eslot select{font:15px Inter,sans-serif;padding:6px 8px;border:1px solid var(--chipb);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.ewarn{margin:0;font-size:12.5px;color:light-dark(#a3262d,#ff9da2)}
+.ebtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.ebtns span{flex:1}
+.sdbox{margin-top:10px;border:1px solid var(--rule);border-radius:10px;padding:8px 12px}
+.sdbox summary{cursor:pointer;font:600 14px Rubik,sans-serif;color:var(--ice);min-height:32px;display:flex;align-items:center}
+.sdbox p{margin:4px 0 8px;font-size:13.5px}
+.sdbox textarea{width:100%;font:13.5px/1.45 ui-monospace,Consolas,monospace;padding:8px 10px;border:1px solid var(--chipb);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.sdbox .ebtns{margin-top:8px}
+.sdmsg{margin:8px 0 0;font-size:14px;color:var(--ice);min-height:1em}.sdmsg:empty{display:none}
+.myteam{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--rule)}
+.myteam .mt-empty{margin:0;flex:1 1 420px;font-size:15px;max-width:75ch}
+.myteam .mt-l{font:700 15px Rubik,sans-serif}
+.myteam .mt-list{display:flex;flex-wrap:wrap;gap:6px 14px;flex:1 1 auto}
+.mt-p{display:inline-flex;align-items:center;gap:5px;font:500 14px Rubik,sans-serif}.mt-p b{font-weight:700;margin-right:2px}.mt-p .tpl{margin:0}
+.mt-btns{display:inline-flex;flex-wrap:wrap;gap:8px}
+.credits{font-size:13px;color:var(--mute);margin:10px max(5vw,16px) 32px;max-width:110ch}
+.where h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}
+.where p{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
+.tag{display:inline-block;font:500 12px Rubik,sans-serif;border:1px solid var(--chipb);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px;color:var(--mute)}
+.cap{font:700 18px Rubik,sans-serif;text-align:right;white-space:nowrap}
+.cap small{display:block;font:400 12px Inter,sans-serif;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 10px;border-radius:9px;border:1px solid var(--chipb);background:var(--chip);color:var(--ink);font-size:14px;cursor:pointer;text-align:left}
+.chip.has-av{padding:4px 10px 4px 4px;gap:7px}
+.av{flex:none;width:28px;height:28px;border-radius:6px;background:#e4eaf1 url(sprites.png) no-repeat;image-rendering:pixelated}
+.chip .av+.nm{margin-left:1px}
+.who{display:flex;gap:14px;align-items:center}
+.spw{flex:none;line-height:0;background:#e4eaf1;border-radius:10px;padding:6px}
+.sp{display:inline-block;background:url(sprites.png) no-repeat;image-rendering:pixelated}
+.chip .cl{font:400 12px Inter,sans-serif;color:var(--mute)}
+.chip .lv{font-size:12px;color:var(--mute);white-space:nowrap}
+.chip.boss{background:var(--boss);color:var(--bossink);border-color:var(--boss)}
+.chip.boss .cl,.chip.boss .lv{color:inherit;opacity:.75}
+.chip.done{opacity:.45}.chip.done .nm::before{content:"✓ "}
+.chip[aria-expanded=true]{outline:2px solid var(--ice);outline-offset:2px}
+.chip:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,.pbtn:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.chip.leg{background:none;border-style:dashed}
+.chip.later{background:none;border:1px dashed light-dark(#b07a00,#f5c46a)}
+.chip.later.boss{background:none;color:var(--ink)}.chip.later.boss .cl,.chip.later.boss .lv{color:var(--mute);opacity:1}
+.chip .go{font:600 11px Rubik,sans-serif;padding:1px 6px;border-radius:5px;background:light-dark(#fdf0d5,#3a2e14);color:light-dark(#8a5a00,#f5c46a);white-space:nowrap}
+.legs.laters>span{color:light-dark(#8a5a00,#f5c46a);flex-basis:100%}
+.chip .tp{display:inline-flex;gap:3px}
+.chip .tp i{font:500 10.5px/1.35 Rubik,sans-serif;font-style:normal;padding:1px 5px;border-radius:4px;color:#fff}
+.legs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.legs>span{font:500 12px Rubik,sans-serif;color:var(--mute);margin-right:2px}
+.panel{grid-column:1/-1;margin-top:12px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px}
+.ph{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+.ph h4{margin:0;font:700 18px Rubik,sans-serif}
+.ph .info{font-size:14px;color:var(--mute)}
+.pbtn{font:500 14px Rubik,sans-serif;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--chipb);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.tabs button{font-size:13px;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--chipb);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--boss);color:var(--bossink);border-color:var(--boss)}
+.mons{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+.mon{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:9px 11px}
+.mh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mh b{font:700 15.5px Rubik,sans-serif}
+.mh span{font:700 14px Rubik,sans-serif;white-space:nowrap}
+.ty{display:flex;gap:4px;margin:4px 0 6px}
+.ty i{font:500 11.5px Rubik,sans-serif;font-style:normal;padding:1px 7px;border-radius:5px;color:#fff}
+.mon dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-size:14px}
+.mon dt{color:var(--mute)}.mon dd{margin:0}
+.mv{margin:6px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
+.mv em{font-style:normal;color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin:14px max(5vw,16px) 0}
+#status{padding:24px max(5vw,16px);color:var(--mute)}
+.hidden{display:none!important}
+@media(max-width:720px){
+ .head{display:none}
+ .row{grid-template-columns:52px minmax(0,1fr) auto;row-gap:10px}
+ .num{grid-area:1/1}.where{grid-area:1/2}.cap{grid-area:1/3}
+ .fights{grid-column:1/-1;grid-row:2}.panel{grid-row:3}.tpanel{grid-row:4;padding:10px}
+ .num{font-size:17px}
+ .bar{position:static}
+ html{scroll-padding-top:8px}
+ .mons{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+ .panel{padding:10px}
+ .mon{padding:8px 9px}
+ .mon dl{grid-template-columns:1fr;font-size:13.5px}.mon dt{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){.panel{animation:drop .16s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-4px)}}}
+</style>
+</head>
+<body>
+<header class="top">
+ <h1>Battle Guide for Your BB2 Team</h1>
+ <div class="credit">
+  <p class="by">Created by <b>prairwillow</b><span class="links"><a href="https://www.reddit.com/user/PrairWillow/" target="_blank" rel="me noopener">Reddit: u/PrairWillow</a><button type="button" class="dc" data-copy="prairwillow" aria-label="Discord: prairwillow. Click to copy the username">Discord: prairwillow</button></span></p>
+  <p class="thanks">Thank you to <a href="https://magickappy.github.io/boundless-black-2/" target="_blank" rel="noopener">magickappy</a> for creating Boundless Black 2, and to everyone in the game’s <a href="https://magickappy.github.io/boundless-black-2/credits/" target="_blank" rel="noopener">original project credits</a>. This guide exists because of your work.</p>
+  <p class="rec"><span class="rtag">Recommended patch</span> I’ve been playing BB2 with the <a href="https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/" target="_blank" rel="noopener">Background_Border_33 Definitive Edition</a>, a quality-of-life and overworld patch by <a href="https://www.reddit.com/user/Background_Border_33/" target="_blank" rel="noopener">u/Background_Border_33</a> that goes on top of the v1.0.9 update. Highly recommended.</p>
+ </div>
+ <p class="tagline">Boundless Black 2: every battle, start to finish</p>
+ <p>Every trainer in Pokémon Boundless Black 2, in the order you meet them, from Aspertia City to Red and beyond. Click a trainer to see their Challenge Mode team: Pokémon, level, held item and ability. White chips are leaders, rivals, bosses and other named characters; dashed chips are legendary encounters. Trainers tuned for a later level cap (like the over-levelled ones past waterfalls) show at their own place under <b>Come back later</b>, with the stop where you should fight them.</p>
+ <p>Add your own team below, and the <b>Team</b> button under each stop number checks it against the trainers there: a quick read of who to bring, then any of your six for their full matchup.</p>
+ <p class="meta" id="meta">Game v1.0.9 · Challenge Mode levels</p>
+</header>
+<section class="myteam" id="myteam" aria-label="Your team"></section>
+<div class="bar" role="region" aria-label="Guide controls">
+ <span class="ctl">Your starter
+  <span class="seg" id="starter">
+   <button data-v="all">All</button><button data-v="Snivy">Snivy</button><button data-v="Tepig">Tepig</button><button data-v="Oshawott">Oshawott</button>
+  </span>
+ </span>
+ <label class="ctl"><input type="checkbox" id="moves"> Moves and natures</label>
+ <label class="ctl"><input type="checkbox" id="hideDone"> Hide beaten</label>
+ <span class="search"><input type="search" id="q" placeholder="Search trainer, Pokémon, item or ability" aria-label="Search trainers, Pokémon, items or abilities"></span>
+ <span id="count" aria-live="polite"></span>
+</div>
+<nav class="jump" aria-label="Sections">
+ <a href="#early-story">Aspertia to Skyla</a><a href="#main-story">Lentimas to the Champion</a><a href="#unova-post">After the Champion: Unova</a><a href="#johto">Johto</a><a href="#beyond">Beyond</a>
+</nav>
+<main id="main"><p id="status">Loading trainer data…</p></main>
+<script src="team.js"></script>
+<p class="note">The order follows the Boundless Black 2 wiki's progression flags (before Cheren, Roxie, Burgh, Elesa, Clay, Skyla, Drayden, Marlon and Iris, then post-game) and the Black 2 story. Waterfall locations are from the original Black 2 maps. Optional side trips are marked. Levels are Challenge Mode; the <b>Cap</b> column is the level cap you play under. Data: <a href="https://pokemonboundlessblack2.com/wiki/trainers/">pokemonboundlessblack2.com wiki</a>, game v1.0.9. Trainer sprites come from the same wiki; for 18 generic classes the wiki has no art for (Fisherman, Pilot, Harlequin, Pokéfan and others) the guide uses the Black/White class sprite from Pokémon Showdown. Your team, starter choice and beaten marks are saved in this browser only.</p>
+<p class="credits">Made by <b>prairwillow</b>. Spotted a mistake or a missing trainer? Message me on <a href="https://www.reddit.com/user/PrairWillow/" target="_blank" rel="noopener">Reddit (u/PrairWillow)</a> or Discord (prairwillow), or <a href="https://github.com/prairwillow/bb2-battle-guide/issues" target="_blank" rel="noopener">open an issue on GitHub</a>.<br><a href="https://magickappy.github.io/boundless-black-2/" target="_blank" rel="noopener">Boundless Black 2</a> is made by magickappy; see its <a href="https://magickappy.github.io/boundless-black-2/credits/" target="_blank" rel="noopener">full credits</a>. Trainer, team and encounter data comes from the <a href="https://pokemonboundlessblack2.com/">Boundless Black 2 wiki</a>. The Team checker's moves, learnsets, abilities and items follow the main-series games, from <a href="https://github.com/smogon/pokemon-showdown">Pokémon Showdown</a>'s data (MIT licence); typings, Mega Evolutions and every opponent's team are Boundless Black 2's own. This is an unofficial fan-made guide, not affiliated with or endorsed by Nintendo, Game Freak, Creatures, The Pokémon Company or the Boundless Black 2 team. Pokémon and all related names are trademarks of their respective owners.</p>
+<script>
+{
+const TYPE={Normal:'#8f918f',Fire:'#d8382b',Water:'#2f78d6',Grass:'#3d8f2b',Electric:'#b88d00',Ice:'#2a9fbf',Fighting:'#e07000',Poison:'#8a3fbd',Ground:'#8a5a2b',Flying:'#5f8fc6',Psychic:'#e0436f',Bug:'#7f8e17',Rock:'#9a8f62',Ghost:'#6a4470',Dragon:'#4d5ad0',Dark:'#5b4a4b',Steel:'#4f8ea4',Fairy:'#d05fc8'};
+const COND={'Pre-Cheren':'before Cheren','Pre-Roxie':'before Roxie','Pre-Burgh':'before Burgh','Pre-Elesa':'before Elesa','Pre-Clay':'before Clay','Pre-Skyla':'before Skyla','Pre-Drayden':'before Drayden','Pre-Marlon':'before Marlon','Pre-Iris':'before Iris','Post-game':'post-game'};
+const SEC_ID={early:'early-story',story:'main-story',post:'unova-post',johto:'johto',beyond:'beyond'};
+const HOME={};   // battle id -> stop number where it is listed
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return localStorage.getItem('bb2:'+k)??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('bb2:'+k,v)}catch(e){}};
+const st={starter:load('starter','all'),moves:load('moves','0')==='1',hideDone:load('hideDone','0')==='1',q:''};
+const beaten=new Set((()=>{try{return JSON.parse(load('beaten','[]'))}catch(e){return []}})());
+const open={};   // step key -> {kind:'b'|'l', id, tab}
+let D=null,LEG=[],SEARCH={};
+const main=document.getElementById('main');
+window.BB2API={get D(){return D},branches:x=>branches(x),esc,TYPE,open,load,save};
+
+function branches(x){
+ if(st.starter==='all')return x.b;
+ const f=x.b.filter(b=>!b.st||b.st===st.starter);
+ return f.length?f:x.b;
+}
+function topLv(x){const b=branches(x)[0];return b?Math.max(...b.m.map(m=>m[2])):''}
+function face(x){const s=x.p!=null&&D.spr&&D.spr[x.p];return s?`<i class="av" aria-hidden="true" style="background-position:-${s[4]}px -${s[5]}px"></i>`:''}
+function bigSprite(x){
+ const s=x.p!=null&&D.spr&&D.spr[x.p];if(!s)return '';
+ const z=matchMedia('(max-width:720px)').matches?1:2,[W,H]=D.sprWH;
+ return `<span class="spw"><i class="sp" role="img" aria-label="${esc(x.c)} sprite" style="width:${s[2]*z}px;height:${s[3]*z}px;background-size:${W*z}px ${H*z}px;background-position:-${s[0]*z}px -${s[1]*z}px"></i></span>`;
+}
+function chip(id,later){
+ const x=D.battles[id],f=face(x);
+ const go=later&&HOME[id]?`<span class="go">stop ${HOME[id]}</span>`:'';
+ return `<button class="chip${f?' has-av':''}${x.boss?' boss':''}${later?' later':''}${beaten.has(id)?' done':''}" data-b="${esc(id)}" aria-expanded="false"${later&&HOME[id]?` title="Tuned for a later level cap: fight them at stop ${HOME[id]}"`:''}>${f}<span class="nm">${esc(x.n)}</span><span class="cl">${esc(x.c)}${x.sub?' · '+esc(x.sub):''}</span><span class="lv">Lv ${topLv(x)}</span>${go}</button>`;
+}
+const pills=t=>(t||'').split('/').filter(Boolean).map(x=>`<i style="background:${TYPE[x]||'#777'}">${esc(x)}</i>`).join('');
+function legChip(i){const L=LEG[i];return `<button class="chip leg" data-l="${i}" aria-expanded="false"><span class="nm">${esc(L.n)}</span>${L.t?`<span class="tp">${pills(L.t)}</span>`:''}<span class="lv">${/^\d+$/.test(L.lv)?'Lv '+esc(L.lv):''}</span></button>`}
+function monCard(m){
+ const types=pills(m[1]);
+ const mv=st.moves&&(m[5]||m[6])?`<p class="mv">${m[5]?'<em>'+esc(m[5])+'</em> · ':''}${esc(m[6])}</p>`:'';
+ return `<div class="mon"><div class="mh"><b>${esc(m[0])}</b><span>Lv ${esc(m[2])}</span></div><div class="ty">${types}</div><dl><dt>Item</dt><dd>${esc(m[3]||'none')}</dd><dt>Ability</dt><dd>${esc(m[4]||'not listed')}</dd></dl>${mv}</div>`;
+}
+function battlePanel(stepKey,o){
+ const x=D.battles[o.id],bs=branches(x),t=Math.min(o.tab||0,bs.length-1),b=bs[t];
+ const info=[x.c,x.r,COND[x.cond]?'stage: '+COND[x.cond]:''].filter(Boolean).map(esc).join(' · ');
+ const tabs=bs.length>1?`<div class="tabs" role="tablist">${bs.map((br,i)=>`<button role="tab" aria-selected="${i===t}" data-tab="${i}" data-step="${stepKey}">${esc(br.l||'Team '+(i+1))}</button>`).join('')}</div>`:(b.l?`<div class="tabs"><span class="ctl">${esc(b.l)}</span></div>`:'');
+ return `<div class="ph"><div class="who">${bigSprite(x)}<div><h4>${esc(x.n)}${x.sub?' <span class="info">('+esc(x.sub)+')</span>':''}</h4><div class="info">${info}</div></div></div><div><button class="pbtn" data-done="${esc(o.id)}">${beaten.has(o.id)?'Unmark beaten':'Mark beaten'}</button> <button class="pbtn" data-close="${stepKey}">Close</button></div></div>${tabs}<div class="mons">${b.m.map(monCard).join('')}</div>`;
+}
+function legPanel(stepKey,o){
+ const L=LEG[o.id];
+ const bits=[L.secret?'Secret encounter':'Legendary encounter',/^\d+$/.test(L.lv)?'Lv '+L.lv:L.lv,L.where,L.need?'needs '+L.need+(/badge/.test(L.need)?'':' title'):''].filter(Boolean).map(esc).join(' · ');
+ const card=L.t?`<div class="mons"><div class="mon"><div class="mh"><b>${esc(L.n)}</b><span>${/^\d+$/.test(L.lv)?'Lv '+esc(L.lv):''}</span></div><div class="ty">${pills(L.t)}</div><dl><dt>${/\//.test(L.ab)?'Abilities':'Ability'}</dt><dd>${esc(L.ab||'not listed')}</dd></dl></div></div>`:'';
+ return `<div class="ph"><div><h4>${esc(L.n)}</h4><div class="info">${bits}</div>${L.rule?`<div class="info">${esc(L.rule)}</div>`:''}</div><button class="pbtn" data-close="${stepKey}">Close</button></div>${card}`;
+}
+function renderPanel(k){
+ const row=document.getElementById('step-'+k),p=row.querySelector('.panel'),o=open[k];
+ row.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-expanded',String(!!o&&((o.kind==='b'&&c.dataset.b===o.id)||(o.kind==='l'&&c.dataset.l==o.id)))));
+ if(!o){p.hidden=true;p.innerHTML='';return}
+ p.hidden=false;p.innerHTML=o.kind==='b'?battlePanel(k,o):legPanel(k,o);
+}
+function render(){
+ let n=0,html='';
+ for(const sec of Object.keys(D.sections))for(const s of D.steps.filter(s=>s.sec===sec)){n++;for(const id of s.ids)HOME[id]=n}
+ n=0;
+ for(const sec of Object.keys(D.sections)){
+  const steps=D.steps.filter(s=>s.sec===sec);
+  html+=`<section id="${SEC_ID[sec]}"><h2>${esc(D.sections[sec])}</h2><div class="grid"><div class="head" aria-hidden="true"><span>#</span><span>Where</span><span>Who you can battle</span><span style="text-align:right">Cap</span></div>`;
+  for(const s of steps){
+   n++;
+   const legs=s.leg.map(L=>{LEG.push(L);return legChip(LEG.length-1)}).join('');
+   const legLabel=s.leg.every(L=>L.secret)?'Secret':s.leg.some(L=>L.secret)?'Legendary and secret':'Legendary';
+   const later=(s.later||[]).map(id=>chip(id,true)).join('');
+   html+=`<article class="row${s.gym?' gym':''}" id="step-${s.k}" data-step="${s.k}"><div class="num">${n}<button class="teambtn" data-team="${s.k}" aria-expanded="false" aria-label="Your team against stop ${n}">Team</button></div><div class="where"><h3>${esc(s.t)}${s.opt?'<span class="tag">optional</span>':''}</h3><p>${esc(s.note)}</p></div><div class="fights">${s.ids.length?`<div class="chips">${s.ids.map(id=>chip(id,false)).join('')}</div>`:''}${later?`<div class="legs laters"><span>Come back later</span>${later}</div>`:''}${legs?`<div class="legs"><span>${legLabel}</span>${legs}</div>`:''}</div><div class="cap">${s.cap?esc(s.cap)+'<small>level cap</small>':'<small>no cap</small>'}</div><div class="panel" hidden></div><div class="tpanel" hidden></div></article>`;
+  }
+  html+='</div></section>';
+ }
+ main.innerHTML=html;
+}
+function applyFilters(){
+ const q=st.q.trim().toLowerCase();let shown=0,total=0;
+ for(const row of main.querySelectorAll('.row')){
+  let any=false;
+  for(const c of row.querySelectorAll('.chip')){
+   const hay=c.dataset.b?SEARCH[c.dataset.b]:(LEG[c.dataset.l].n+' '+LEG[c.dataset.l].where+' '+(LEG[c.dataset.l].ab||'')).toLowerCase();
+   const hit=(!q||hay.includes(q))&&!(st.hideDone&&c.classList.contains('done'));
+   c.classList.toggle('hidden',!hit);
+   if(c.dataset.b&&!c.classList.contains('later')){total++;if(hit)shown++}
+   if(hit)any=true;
+  }
+  row.classList.toggle('hidden',!!q&&!any);
+ }
+ document.getElementById('count').textContent=q||st.hideDone?`${shown} of ${total} battles shown`:`${total} battles`;
+}
+function refreshChips(){for(const c of main.querySelectorAll('.chip[data-b]')){const x=D.battles[c.dataset.b];c.querySelector('.lv').textContent='Lv '+topLv(x);c.classList.toggle('done',beaten.has(c.dataset.b))}}
+function syncControls(){
+ document.querySelectorAll('#starter button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st.starter)));
+ document.getElementById('moves').checked=st.moves;document.getElementById('hideDone').checked=st.hideDone;
+}
+document.getElementById('starter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.starter=b.dataset.v;save('starter',st.starter);syncControls();if(D){refreshChips();Object.keys(open).forEach(k=>{if(open[k])open[k].tab=0;renderPanel(k)});window.TeamTool&&TeamTool.refresh()}});
+document.getElementById('moves').addEventListener('change',e=>{st.moves=e.target.checked;save('moves',st.moves?'1':'0');if(D)Object.keys(open).forEach(renderPanel)});
+document.getElementById('hideDone').addEventListener('change',e=>{st.hideDone=e.target.checked;save('hideDone',st.hideDone?'1':'0');if(D)applyFilters()});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;if(D)applyFilters()});
+main.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const row=t.closest('.row'),k=row&&row.dataset.step;
+ if(t.dataset.team){window.TeamTool&&TeamTool.toggle(t.dataset.team);return}
+ if(t.dataset.b||t.dataset.l!==undefined){
+  const o=t.dataset.b?{kind:'b',id:t.dataset.b,tab:0}:{kind:'l',id:+t.dataset.l};
+  const cur=open[k];open[k]=cur&&cur.kind===o.kind&&String(cur.id)===String(o.id)?null:o;renderPanel(k);
+  if(window.TeamTool&&open[k]&&open[k].kind==='b')TeamTool.follow(k,open[k].id);
+ }else if(t.dataset.tab!==undefined){open[k].tab=+t.dataset.tab;renderPanel(k);if(window.TeamTool)TeamTool.follow(k,open[k].id)}
+ else if(t.dataset.close){open[k]=null;renderPanel(k);row.querySelector('.chip')?.focus()}
+ else if(t.dataset.done){const id=t.dataset.done;beaten.has(id)?beaten.delete(id):beaten.add(id);save('beaten',JSON.stringify([...beaten]));refreshChips();renderPanel(k);applyFilters()}
+});
+async function getData(){
+ const status=document.getElementById('status'),r=await fetch('data.json');
+ if(!r.ok||!r.body)return r.json();
+ const rd=r.body.getReader(),parts=[];let got=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;status.textContent=`Loading trainer data… ${Math.round(got/1024)} KB`}
+ return JSON.parse(await new Blob(parts).text());
+}
+syncControls();
+getData().then(d=>{
+ D=d;
+ for(const [id,x] of Object.entries(D.battles))SEARCH[id]=[x.n,x.c,x.r,...x.b.flatMap(b=>b.m.flatMap(m=>[m[0],m[3],m[4]]))].join(' ').toLowerCase();
+ render();applyFilters();
+ const nb=Object.keys(D.battles).length,nl=LEG.length;
+ document.getElementById('meta').textContent=`Game v1.0.9 · Challenge Mode levels · ${D.steps.length} stops · ${nb} battles · ${nl} legendary and secret encounters`;
+}).catch(()=>{document.getElementById('status').textContent='The trainer data could not load. Reload the page to try again.'});
+}
+</script>
+<script>
+// "Discord: prairwillow" copies the username (Discord has no public link for a username)
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-copy]');if(!b)return;
+ const label=b.textContent,v=b.dataset.copy;
+ const done=ok=>{b.textContent=ok?'Copied “'+v+'”':'Discord: '+v;setTimeout(()=>{b.textContent=label},1800)};
+ if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>done(true),()=>done(false));else done(false);
+});
+</script>
+</body>
+</html>
