@@ -6,6 +6,10 @@ A fan-made guide to every trainer battle in **Pokémon Boundless Black 2** (v1.0
 
 Created by **prairwillow** ([Reddit: u/PrairWillow](https://www.reddit.com/user/PrairWillow/) · Discord: prairwillow).
 
+**New: the post-game walkthrough: https://prairwillow.github.io/bb2-battle-guide/walkthrough/**
+
+A step-by-step guide to everything after the first Unova Champion (game v1.1.0), in the order you can do it: the rest of Unova, the boat to Johto, eight new badges, the new League, Red and Arceus. Each step says where to go and how to start each event, which legendaries and items to get, and every trainer there with their full Challenge Mode team (click a Pokémon for its moves, ability, held item and nature). Look-alike trainers, like the three Galactic Grunts on Castelia's pier, are listed one by one. Progress is saved in your own browser.
+
 ## What it does
 
 - **Every battle, in route order:** 66 stops, all 771 Challenge Mode battles, with each stop's level cap. Click a trainer to see their team: Pokémon, level, held item, ability, and (optionally) moves and natures.

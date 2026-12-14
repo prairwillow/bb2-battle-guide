@@ -47,6 +47,11 @@ header.top .credit .links a:focus-visible,header.top .credit .dc:focus-visible{o
 header.top .credit .thanks{margin-top:6px}
 header.top .credit .thanks a,header.top .credit .rec a{color:#7cc8f5}
 header.top .credit .rec{margin-top:6px}
+header.top .walk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:16px 0 0;max-width:80ch}
+header.top .walk a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:9px;background:#6cc4f2;color:#101216;font:600 15px Rubik,sans-serif;text-decoration:none;white-space:nowrap}
+header.top .walk a:hover{background:#9ad8f7}
+header.top .walk a:focus-visible{outline:3px solid #7cc8f5;outline-offset:2px}
+header.top .walk span{font-size:14px;color:#aeb5c2}
 header.top .credit .rtag{display:inline-block;font:600 11.5px Rubik,sans-serif;padding:1px 7px;border-radius:5px;margin-right:6px;vertical-align:1px;background:#183424;color:#8fe0a8}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .seg{display:inline-flex;border:1px solid var(--chipb);border-radius:10px;overflow:hidden}
@@ -216,6 +221,7 @@ dialog.teamdlg::backdrop{background:rgba(0,0,0,.55)}
  <p class="tagline">Boundless Black 2: every battle, start to finish</p>
  <p>Every trainer in Pokémon Boundless Black 2, in the order you meet them, from Aspertia City to Red and beyond. Click a trainer to see their Challenge Mode team: Pokémon, level, held item and ability. White chips are leaders, rivals, bosses and other named characters; dashed chips are legendary encounters. Trainers tuned for a later level cap (like the over-levelled ones past waterfalls) show at their own place under <b>Come back later</b>, with the stop where you should fight them.</p>
  <p>Add your own team below, and the <b>Team</b> button under each stop number checks it against the trainers there: a quick read of who to bring, then any of your six for their full matchup.</p>
+ <p class="walk"><a href="walkthrough/">Post-game walkthrough →</a> <span>New: everything after the first Champion, step by step. Unova, then Johto, the new League, Red and Arceus, with every event, legendary and trainer team (game v1.1.0).</span></p>
  <p class="meta" id="meta">Game v1.0.9 · Challenge Mode levels</p>
 </header>
 <section class="myteam" id="myteam" aria-label="Your team"></section>
@@ -231,7 +237,7 @@ dialog.teamdlg::backdrop{background:rgba(0,0,0,.55)}
  <span id="count" aria-live="polite"></span>
 </div>
 <nav class="jump" aria-label="Sections">
- <a href="#early-story">Aspertia to Skyla</a><a href="#main-story">Lentimas to the Champion</a><a href="#unova-post">After the Champion: Unova</a><a href="#johto">Johto</a><a href="#beyond">Beyond</a>
+ <a href="#early-story">Aspertia to Skyla</a><a href="#main-story">Lentimas to the Champion</a><a href="#unova-post">After the Champion: Unova</a><a href="#johto">Johto</a><a href="#beyond">Beyond</a><a href="walkthrough/">Post-game walkthrough →</a>
 </nav>
 <main id="main"><p id="status">Loading trainer data…</p></main>
 <script src="team.js"></script>

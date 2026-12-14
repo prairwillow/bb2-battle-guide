@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Champion: BB2 Post-game Walkthrough · Battle Guide for Your BB2 Team</title>
+<meta name="description" content="A step-by-step post-game walkthrough for Pokémon Boundless Black 2 (v1.1.0): everything after the first Unova Champion, in order, through Johto, the new League, Red and Arceus. Every event, legendary and item, and every trainer's full Challenge Mode team.">
+<meta property="og:title" content="After the Champion: BB2 Post-game Walkthrough">
+<meta property="og:description" content="A step-by-step post-game walkthrough for Pokémon Boundless Black 2 (v1.1.0): everything after the first Unova Champion, in order, through Johto, the new League, Red and Arceus. Every event, legendary and item, and every trainer's full Challenge Mode team.">
+<meta property="og:type" content="website">
+<meta name="author" content="prairwillow">
+<meta name="theme-color" content="#14161b">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14161b;--p1:#1c1f26;--p2:#242833;--p3:#2d3240;--ln:#353b4a;--tx:#e9eaee;--mu:#9aa1ae;--dim:#6d7482;--ac:#f2c14e;--ok:#5cc489;--bad:#e5676b;--q:#c79bff;
+--Normal:#9fa19f;--Fire:#e62829;--Water:#2980ef;--Electric:#e0b000;--Grass:#3fa129;--Ice:#3dcef3;--Fighting:#ff8000;--Poison:#9141cb;--Ground:#915121;--Flying:#81b9ef;--Psychic:#ef4179;--Bug:#91a119;--Rock:#afa981;--Ghost:#704170;--Dragon:#5060e1;--Dark:#624d4e;--Steel:#60a1b8;--Fairy:#ef70ef}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-rows:auto 1fr;height:100dvh}
+header{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--p1);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+header h1{font-size:15px;margin:0;white-space:nowrap}
+header h1 small{color:var(--mu);font-weight:400}
+.sp1{flex:1}
+#q{background:var(--p2);border:1px solid var(--ln);border-radius:7px;color:var(--tx);padding:5px 9px;width:220px;max-width:100%}
+.btn{background:var(--p2);border:1px solid var(--ln);border-radius:7px;padding:5px 10px;cursor:pointer}
+.btn:hover{background:var(--p3)}
+.btn.on{border-color:var(--ac);color:var(--ac)}
+.prog{color:var(--mu);font-size:12px;white-space:nowrap}
+.prog b{color:var(--ok)}
+.body{display:grid;grid-template-columns:270px 1fr;min-height:0}
+#menu{overflow:auto;background:var(--p1);border-right:1px solid var(--ln);padding:6px 0 30px}
+.ch{padding:10px 12px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+.ch small{display:block;text-transform:none;letter-spacing:0;color:var(--dim);font-size:11px}
+.st{display:flex;gap:7px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:5px 10px 5px 9px;cursor:pointer;color:var(--tx)}
+.st:hover{background:var(--p2)}
+.st.cur{background:var(--p2);border-left-color:var(--ac)}
+.st .n{color:var(--dim);min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
+.st .tt{flex:1}
+.st .ct{color:var(--dim);font-size:11px;white-space:nowrap}
+.st.done .tt{color:var(--mu);text-decoration:line-through;text-decoration-color:#5cc48988}
+.st.done .n{color:var(--ok)}
+#main{overflow:auto;min-height:0;padding:14px 18px 80px}
+.crumb{color:var(--mu);font-size:12px}
+h2{margin:2px 0 8px;font-size:20px;line-height:1.25}
+.where{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--mu)}
+.go{background:#232a36;border:1px solid #33405a;border-radius:9px;padding:8px 11px;margin:0 0 12px}
+.go b{color:#9cc3ff}
+.navb{display:flex;gap:8px;margin:14px 0 4px}
+.sec{margin:16px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);display:flex;align-items:center;gap:8px}
+.sec::after{content:"";flex:1;height:1px;background:var(--ln)}
+ol.todo{list-style:none;margin:0;padding:0;counter-reset:t}
+.todo>li{display:grid;grid-template-columns:24px 22px 1fr;gap:6px;align-items:start;padding:8px 8px;border-radius:9px;border:1px solid transparent}
+.todo>li:hover{background:#1b1e25}
+.todo>li.ck{opacity:.55}
+.todo>li.ck .tx{text-decoration:line-through;text-decoration-color:#5cc48999}
+.todo input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--ok);cursor:pointer}
+.ic{font-size:15px;text-align:center;line-height:20px}
+.tx b{color:#fff}
+.tx em{color:var(--ac);font-style:normal}
+.tag{display:inline-block;font-size:10.5px;border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px;border:1px solid}
+.tag.opt{color:#8fd0ff;border-color:#2f5878}
+.tag.q{color:var(--q);border-color:#5b4580}
+.tag.miss{color:#ffb38a;border-color:#7a4a2e}
+.trs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tr{display:inline-flex;align-items:center;gap:7px;background:var(--p2);border:1px solid var(--ln);border-radius:9px;padding:3px 9px 3px 3px;cursor:pointer;text-align:left;max-width:100%}
+.tr:hover{border-color:#5a6480;background:var(--p3)}
+.tr.bt{opacity:.55}
+.tr.bt .nm::after{content:" ✓";color:var(--ok)}
+.tr .av{width:28px;height:28px;flex:none;border-radius:6px;background-color:#11131a;background-image:url(faces.png);background-repeat:no-repeat}
+.tr .av.no{background-image:none;display:grid;place-items:center;color:var(--mu);font-size:12px}
+.tr .nm{font-weight:600;font-size:13px}
+.tr .mt{color:var(--mu);font-size:11.5px;display:block;line-height:1.2}
+.tr .mn{display:flex;gap:0;margin-left:2px}
+.ms{display:inline-block;background-image:url(mons.png);background-repeat:no-repeat;image-rendering:pixelated;flex:none}
+.legs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:6px}
+.lg{display:grid;grid-template-columns:64px 1fr;gap:8px;background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:7px}
+.lg .pic{width:64px;height:64px;display:grid;place-items:center;background:#171a21;border-radius:8px;overflow:hidden}
+.lg h4{margin:0;font-size:14px}
+.lg h4 small{color:var(--mu);font-weight:400}
+.lg p{margin:2px 0 0;font-size:12px;color:var(--mu)}
+.lg p b{color:var(--tx);font-weight:500}
+.ty{display:inline-block;color:#fff;font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;margin-right:3px;text-shadow:0 1px 1px #0006}
+.items{margin:0;padding-left:18px;color:var(--mu)}
+.items li{margin:2px 0}
+.items b{color:var(--tx);font-weight:500}
+.note{color:var(--mu);font-size:12px;margin-top:6px}
+.empty{color:var(--dim)}
+/* team drawer */
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);background:var(--p1);border-left:1px solid var(--ln);box-shadow:-10px 0 30px #0008;transform:translateX(105%);transition:transform .18s;display:flex;flex-direction:column;z-index:20}
+#drawer.open{transform:none}
+.dh{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.dh .big{width:56px;height:56px;border-radius:9px;background-color:#11131a;background-image:url(faces.png);background-repeat:no-repeat;flex:none}
+.dh h3{margin:0;font-size:16px}
+.dh .mt{color:var(--mu);font-size:12px}
+.dh .x{margin-left:auto;align-self:flex-start}
+.db{overflow:auto;padding:8px 12px 40px}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
+.mon{border:1px solid var(--ln);background:var(--p2);border-radius:10px;margin:6px 0;overflow:hidden}
+.mon>button{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:8px;width:100%;background:none;border:0;padding:5px 9px 5px 5px;cursor:pointer;text-align:left}
+.mon .pic{width:52px;height:48px;display:grid;place-items:center}
+.mon .nm{font-weight:600}
+.mon .lv{color:var(--mu);font-size:12px;font-variant-numeric:tabular-nums}
+.mon .sub{font-size:12px;color:var(--mu)}
+.mon .dt{display:none;padding:2px 10px 9px 12px;border-top:1px solid var(--ln);font-size:12.5px}
+.mon.open .dt{display:block}
+.kv{display:grid;grid-template-columns:70px 1fr;gap:2px 8px;margin:6px 0}
+.kv span{color:var(--mu)}
+.mvs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}
+.mv{border-radius:6px;padding:3px 7px;font-size:12px;color:#fff;text-shadow:0 1px 1px #0007;border-left:4px solid #0003}
+.bt-row{display:flex;align-items:center;gap:8px;margin:4px 0 6px}
+.bt-row label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.scrim{position:fixed;inset:0;background:#0007;z-index:15;display:none}
+.scrim.on{display:block}
+.hl{background:#f2c14e33;border-radius:3px}
+#res{display:none}
+#res.on{display:block}
+.rs{display:block;width:100%;text-align:left;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:6px 9px;margin:5px 0;cursor:pointer}
+.rs small{color:var(--mu)}
+.menu-btn{display:none}
+.foot{color:var(--dim);font-size:11.5px;margin-top:26px;border-top:1px solid var(--ln);padding-top:8px}
+@media (max-width:900px){
+ .body{grid-template-columns:1fr}
+ #menu{position:fixed;top:0;left:0;bottom:0;width:min(330px,88vw);z-index:18;transform:translateX(-105%);transition:transform .18s;box-shadow:10px 0 30px #0008}
+ #menu.open{transform:none}
+ .menu-btn{display:inline-block}
+ #main{padding:10px 12px 80px}
+ #q{width:150px}
+}
+@media (max-width:520px){header h1 small{display:none} .legs{grid-template-columns:1fr} .mvs{grid-template-columns:1fr}}
+html,body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header h1,h2,h4,.ch,.sec,.btn,.dh h3{font-family:Rubik,system-ui,sans-serif}
+a{color:#7cc8f5}
+a.btn{text-decoration:none;color:var(--tx);white-space:nowrap}
+.home{font-size:13px}
+.cred{color:var(--dim);font-size:11.5px;line-height:1.5;margin:10px 0 0}
+.gc{color:var(--dim);font-size:11px;opacity:.8;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <button class="btn menu-btn" data-act="menu" aria-label="Show all steps">☰ Steps</button>
+ <a class="btn home" href="../" title="Back to the Battle Guide for Your BB2 Team">← Battle guide</a>
+ <h1>BB2 after the Champion <small>· walkthrough · Challenge Mode teams</small></h1>
+ <span class="sp1"></span>
+ <input id="q" type="search" placeholder="Find a trainer, Pokémon, place…" aria-label="Search the walkthrough">
+ <span class="prog" id="prog"></span>
+</header>
+<div class="body">
+ <nav id="menu" aria-label="Steps"></nav>
+ <main id="main"><p class="empty" id="load">Loading…</p></main>
+</div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" aria-label="Trainer team"></aside>
+<script>
+{
+const KEY='bb2-walk:v1';
+let D=null, S={step:0,done:{},beaten:{}}, cur=null, openMon={}, tabSel={};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object'){S=Object.assign(S,s)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<em>$1</em>');
+const ty=t=>t?`<span class="ty" style="background:var(--${t},#666)">${esc(t)}</span>`:'';
+const KIND={story:'★',battle:'⚔',catch:'◓',gift:'🎁',item:'◆',event:'•',travel:'➜',shop:'$',info:'ℹ',boss:'♛',tip:'💡'};
+function B(id){return D.battles[id]||D.fac[id]}
+function face(id,big){const f=D.faces[id]||D.faces[(id||'').split('.')[0]];
+ if(!f){const b=B(id);return `<i class="av no">${esc((b&&b.n||'?')[0])}</i>`}
+ if(big){const z=2;return `<i class="big" style="background-size:${D.facesWH[0]*z}px ${D.facesWH[1]*z}px;background-position:-${f[4]*z}px -${f[5]*z}px"></i>`}
+ return `<i class="av" style="background-position:-${f[4]}px -${f[5]}px"></i>`}
+function mon(img,max){const c=D.monspr[img];if(!c)return '';const k=Math.min(1,max/Math.max(c[2],c[3]));
+ return `<i class="ms" style="width:${c[2]*k}px;height:${c[3]*k}px;background-size:${D.monsWH[0]*k}px ${D.monsWH[1]*k}px;background-position:-${c[0]*k}px -${c[1]*k}px"></i>`}
+function legPic(n,max){const c=D.legspr[n];if(!c)return '<span class="empty">?</span>';const k=Math.min(1,max/Math.max(c[2],c[3]));
+ return `<i class="ms" style="width:${c[2]*k}px;height:${c[3]*k}px;background-size:${D.monsWH[0]*k}px ${D.monsWH[1]*k}px;background-position:-${c[0]*k}px -${c[1]*k}px"></i>`}
+function maxLv(b){let m=0;for(const x of b.b)for(const p of x.m)m=Math.max(m,p.lv||0);return m}
+function trBtn(id){const b=B(id);if(!b)return `<span class="chip">missing ${esc(id)}</span>`;
+ const ace=b.b[0].m[b.b[0].m.length-1];
+ const meta=[b.c, b.sub, b.r, b.always?('brings '+b.always):'', b.only||'', 'Lv '+maxLv(b), b.b.length>1?(b.b.length+' versions'):''].filter(Boolean).join(' · ');
+ return `<button class="tr${S.beaten[id]?' bt':''}" data-act="tr" data-id="${esc(id)}">${face(id)}<span><span class="nm">${esc(b.n)}</span><span class="mt">${esc(meta)}</span></span><span class="mn">${ace&&ace.img?mon(ace.img,28):''}</span></button>`}
+function legCard(n){const L=D.legs[n];if(!L)return `<div class="lg"><div class="pic"></div><div><h4>${esc(n)}</h4></div></div>`;
+ return `<div class="lg"><div class="pic">${legPic(n,64)}</div><div><h4>${esc(L.n)} <small>Lv ${esc(L.lv||'?')}</small></h4>
+ <div>${(L.t||'').split('/').map(ty).join('')}</div>
+ <p><b>Where:</b> ${esc(L.where)}${L.trig?`<br><b>How:</b> ${esc(L.trig)}`:''}${L.ab?`<br><b>Ability:</b> ${esc(L.ab)}`:''}</p>
+ ${L.rule?`<p>${esc(L.rule)}</p>`:''}</div></div>`}
+function stepBattles(st){const ids=[];for(const t of st.todo)for(const i of (t.ids||[]))ids.push(i);return ids.concat(st.ids||[])}
+function stepCount(st){let tot=0,dn=0;st.todo.forEach((t,i)=>{tot++;if(S.done[st.k+':'+i])dn++});for(const id of (st.ids||[])){tot++;if(S.beaten[id])dn++}return [dn,tot]}
+function renderMenu(){let h='',last=null;
+ D.steps.forEach((st,i)=>{if(st.ch!==last){last=st.ch;const c=D.chapters.find(x=>x.k===st.ch)||{t:st.ch};h+=`<div class="ch">${esc(c.t)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</div>`}
+  const [dn,tot]=stepCount(st);const nb=stepBattles(st).length,nl=st.todo.reduce((a,t)=>a+(t.legs||[]).length,0);
+  h+=`<button class="st${i===S.step?' cur':''}${tot&&dn===tot?' done':''}" data-act="go" data-i="${i}"><span class="n">${i+1}</span><span class="tt">${esc(st.t)}</span><span class="ct">${nb?'⚔'+nb:''}${nl?' ◓'+nl:''}</span></button>`});
+ $('#menu').innerHTML=h;const c=$('#menu .cur');if(c)c.scrollIntoView({block:'nearest'});
+ let dn=0,tot=0;for(const st of D.steps){const r=stepCount(st);dn+=r[0];tot+=r[1]}
+ $('#prog').innerHTML=`<b>${dn}</b>/${tot} done`}
+function renderStep(){const i=Math.max(0,Math.min(D.steps.length-1,S.step|0));S.step=i;const st=D.steps[i];
+ const c=D.chapters.find(x=>x.k===st.ch)||{t:''};
+ let h=`<div class="crumb">${esc(c.t)} · step ${i+1} of ${D.steps.length}</div><h2>${esc(st.t)}</h2>`;
+ if(st.where&&st.where.length)h+=`<div class="where">${st.where.map(w=>`<span class="chip">📍 ${esc(w)}</span>`).join('')}</div>`;
+ if(st.go)h+=`<div class="go"><b>Getting there:</b> ${md(st.go)}</div>`;
+ h+=`<div class="sec">Do this, in order</div><ol class="todo">`;
+ st.todo.forEach((t,k)=>{const key=st.k+':'+k,ck=!!S.done[key];
+  let tags='';if(t.opt)tags+='<span class="tag opt">optional</span>';if(t.miss)tags+='<span class="tag miss">missable</span>';if(t.q)tags+='<span class="tag q" title="Worked out from the game text or creator notes; not checked in play">unconfirmed</span>';
+  h+=`<li class="${ck?'ck':''}"><input type="checkbox" data-act="ck" data-k="${key}" ${ck?'checked':''} aria-label="Done"><span class="ic">${KIND[t.kind]||'•'}</span><div class="tx">${md(t.x)}${tags}
+  ${t.ids&&t.ids.length?`<div class="trs">${t.ids.map(trBtn).join('')}</div>`:''}
+  ${t.legs&&t.legs.length?`<div class="legs">${t.legs.map(legCard).join('')}</div>`:''}</div></li>`});
+ h+='</ol>';
+ if(st.ids&&st.ids.length){h+=`<div class="sec">Other trainers here (${st.ids.length})</div><div class="note">Tick each one off in its team panel. Click a trainer for the full team.</div><div class="trs">${st.ids.map(trBtn).join('')}</div>`}
+ if(st.items&&st.items.length){h+=`<div class="sec">Items to pick up here</div><ul class="items">${st.items.map(x=>`<li><b>${esc(x[0])}</b>: ${esc(x[1])}</li>`).join('')}</ul>`}
+ if(st.note)h+=`<p class="note">${md(st.note)}</p>`;
+ h+=`<div class="navb">${i>0?`<button class="btn" data-act="go" data-i="${i-1}">← ${esc(D.steps[i-1].t)}</button>`:''}<span class="sp1"></span>${i<D.steps.length-1?`<button class="btn on" data-act="go" data-i="${i+1}">Next: ${esc(D.steps[i+1].t)} →</button>`:''}</div>`;
+ h+=`<div class="foot">${esc(D.source)}<p class="cred">Made by <b>prairwillow</b>, who also made the <a href="../">Battle Guide for Your BB2 Team</a>. Spotted a mistake or a missing event? Message me on <a href="https://www.reddit.com/user/PrairWillow/" target="_blank" rel="me noopener">Reddit (u/PrairWillow)</a> or Discord (prairwillow), or <a href="https://github.com/prairwillow/bb2-battle-guide/issues" target="_blank" rel="noopener">open an issue on GitHub</a>.<br><a href="https://magickappy.github.io/boundless-black-2/" target="_blank" rel="noopener">Boundless Black 2</a> is made by magickappy; thank you, and thanks to everyone in its <a href="https://magickappy.github.io/boundless-black-2/credits/" target="_blank" rel="noopener">original project credits</a>. Trainer, team and encounter data comes from the <a href="https://pokemonboundlessblack2.com/" target="_blank" rel="noopener">Boundless Black 2 wiki</a>. This is an unofficial fan-made guide, not affiliated with or endorsed by Nintendo, Game Freak, Creatures, The Pokémon Company or the Boundless Black 2 team. Pokémon and all related names are trademarks of their respective owners. Your ticks are saved in this browser only.</p><p class="gc">Anonymous visit count by <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, no cookies.</p></div>`;
+ $('#main').innerHTML=h;$('#main').scrollTop=0}
+function renderDrawer(){const id=cur;if(!id){$('#drawer').classList.remove('open');$('#scrim').classList.remove('on');return}
+ const b=B(id);const sel=Math.min(tabSel[id]||0,b.b.length-1);const team=b.b[sel];
+ let h=`<div class="dh">${face(id,true)}<div><h3>${esc(b.n)}</h3><div class="mt">${esc([b.c,b.sub].filter(Boolean).join(' · '))}</div><div class="mt">${esc([b.loc||b.venue,b.tier,b.r,b.always?('always brings '+b.always):'',b.only||''].filter(Boolean).join(' · '))}</div></div><button class="btn x" data-act="close" aria-label="Close">✕</button></div><div class="db">`;
+ h+=`<div class="bt-row"><label><input type="checkbox" data-act="beat" data-id="${esc(id)}" ${S.beaten[id]?'checked':''}> Beaten</label><span class="sp1"></span><button class="btn" data-act="all">Show all details</button></div>`;
+ if(b.b.length>1)h+=`<div class="tabs">${b.b.map((x,k)=>`<button class="btn${k===sel?' on':''}" data-act="tab" data-k="${k}">${esc(x.l||('Version '+(k+1)))}</button>`).join('')}</div>`;
+ if(b.note)h+=`<p class="note">${md(b.note)}</p>`;
+ team.m.forEach((p,k)=>{const o=openMon[id+':'+sel+':'+k];
+  h+=`<div class="mon${o?' open':''}"><button data-act="mon" data-k="${k}"><span class="pic">${p.img?mon(p.img,48):''}</span><span><span class="nm">${esc(p.s)}</span> <span class="lv">Lv ${p.lv??'?'}</span><br>${(p.t||[]).map(ty).join('')}</span><span class="sub">${p.it?'◆ '+esc(p.it):''}</span></button>
+  <div class="dt"><div class="kv"><span>Ability</span><div>${esc(p.ab||'—')}</div><span>Item</span><div>${esc(p.it||'none')}</div>${p.nat?`<span>Nature</span><div>${esc(p.nat)}</div>`:''}</div>
+  <div class="mvs">${(p.mv||[]).map(m=>`<div class="mv" style="background:var(--${m[1]},#555)">${esc(m[0])}</div>`).join('')}</div></div></div>`});
+ if(b.b.length>1&&b.b.some(x=>x.st))h+=`<p class="note">Their team depends on the starter you chose.</p>`;
+ h+='</div>';$('#drawer').innerHTML=h;$('#drawer').classList.add('open');$('#scrim').classList.add('on')}
+function render(){renderMenu();renderStep();renderDrawer()}
+function search(q){q=q.trim().toLowerCase();const box=$('#main');if(!q){renderStep();return}
+ const hits=[];D.steps.forEach((st,i)=>{const why=[];
+  if(st.t.toLowerCase().includes(q)||(st.where||[]).some(w=>w.toLowerCase().includes(q)))why.push('place');
+  if(st.todo.some(t=>t.x.toLowerCase().includes(q)))why.push('instructions');
+  for(const id of stepBattles(st)){const b=B(id);if(!b)continue;if(b.n.toLowerCase().includes(q)||b.c.toLowerCase().includes(q))why.push('trainer '+b.n);
+   else if(b.b.some(x=>x.m.some(p=>p.s.toLowerCase().includes(q))))why.push('uses '+b.b.flatMap(x=>x.m).find(p=>p.s.toLowerCase().includes(q)).s+' ('+b.n+')')}
+  for(const t of st.todo)for(const n of (t.legs||[]))if(n.toLowerCase().includes(q))why.push('catch '+n);
+  if((st.items||[]).some(x=>x[0].toLowerCase().includes(q)))why.push('item');
+  if(why.length)hits.push([i,why])});
+ box.innerHTML=`<h2>Search: “${esc(q)}”</h2>${hits.length?hits.map(([i,w])=>`<button class="rs" data-act="go" data-i="${i}"><b>${i+1}. ${esc(D.steps[i].t)}</b><br><small>${esc([...new Set(w)].slice(0,6).join(' · '))}</small></button>`).join(''):'<p class="empty">Nothing found.</p>'}`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+ if(a==='go'){S.step=+t.dataset.i;save();$('#q').value='';$('#menu').classList.remove('open');if(!cur)$('#scrim').classList.remove('on');renderMenu();renderStep()}
+ else if(a==='menu'){$('#menu').classList.add('open');$('#scrim').classList.add('on')}
+ else if(a==='tr'){cur=t.dataset.id;renderDrawer()}
+ else if(a==='close'){cur=null;renderDrawer()}
+ else if(a==='tab'){tabSel[cur]=+t.dataset.k;renderDrawer()}
+ else if(a==='mon'){const sel=tabSel[cur]||0,k=cur+':'+sel+':'+t.dataset.k;openMon[k]=!openMon[k];t.parentElement.classList.toggle('open')}
+ else if(a==='all'){const b=B(cur),sel=tabSel[cur]||0;const any=b.b[sel].m.some((p,k)=>!openMon[cur+':'+sel+':'+k]);b.b[sel].m.forEach((p,k)=>openMon[cur+':'+sel+':'+k]=any);renderDrawer()}
+});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset)return;
+ if(t.dataset.act==='ck'){if(t.checked)S.done[t.dataset.k]=1;else delete S.done[t.dataset.k];save();t.closest('li').classList.toggle('ck',t.checked);renderMenu()}
+ if(t.dataset.act==='beat'){if(t.checked)S.beaten[t.dataset.id]=1;else delete S.beaten[t.dataset.id];save();renderMenu();
+  document.querySelectorAll(`.tr[data-id="${CSS.escape(t.dataset.id)}"]`).forEach(x=>x.classList.toggle('bt',t.checked))}});
+$('#scrim').addEventListener('click',()=>{cur=null;$('#menu').classList.remove('open');renderDrawer();$('#scrim').classList.remove('on')});
+$('#q').addEventListener('input',e=>search(e.target.value));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='checkbox')return;
+ if(e.key==='Escape'){cur=null;$('#menu').classList.remove('open');renderDrawer();$('#scrim').classList.remove('on')}
+ else if(e.key==='ArrowRight'&&!cur&&S.step<D.steps.length-1){S.step++;save();renderMenu();renderStep()}
+ else if(e.key==='ArrowLeft'&&!cur&&S.step>0){S.step--;save();renderMenu();renderStep()}
+ else if(e.key==='/'){e.preventDefault();$('#q').focus()}});
+fetch('walk.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(err=>{$('#load').textContent='Could not load the guide data: '+err});
+}
+</script>
+<script data-goatcounter="https://prairwillow.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>
