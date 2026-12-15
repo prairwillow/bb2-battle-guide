@@ -222,7 +222,7 @@ dialog.teamdlg::backdrop{background:rgba(0,0,0,.55)}
  <p>Every trainer in Pokémon Boundless Black 2, in the order you meet them, from Aspertia City to Red and beyond. Click a trainer to see their Challenge Mode team: Pokémon, level, held item and ability. White chips are leaders, rivals, bosses and other named characters; dashed chips are legendary encounters. Trainers tuned for a later level cap (like the over-levelled ones past waterfalls) show at their own place under <b>Come back later</b>, with the stop where you should fight them.</p>
  <p>Add your own team below, and the <b>Team</b> button under each stop number checks it against the trainers there: a quick read of who to bring, then any of your six for their full matchup.</p>
  <p class="walk"><a href="walkthrough/">Post-game walkthrough →</a> <span>New: everything after the first Champion, step by step. Unova, then Johto, the new League, Red and Arceus, with every event, legendary and trainer team (game v1.1.0).</span></p>
- <p class="meta" id="meta">Game v1.0.9 · Challenge Mode levels</p>
+ <p class="meta" id="meta">Game v1.1 · Challenge Mode levels</p>
 </header>
 <section class="myteam" id="myteam" aria-label="Your team"></section>
 <div class="bar" role="region" aria-label="Guide controls">
@@ -370,7 +370,7 @@ getData().then(d=>{
  for(const [id,x] of Object.entries(D.battles))SEARCH[id]=[x.n,x.c,x.r,...x.b.flatMap(b=>b.m.flatMap(m=>[m[0],m[3],m[4]]))].join(' ').toLowerCase();
  render();applyFilters();
  const nb=Object.keys(D.battles).length,nl=LEG.length;
- document.getElementById('meta').textContent=`Game v1.0.9 · Challenge Mode levels · ${D.steps.length} stops · ${nb} battles · ${nl} legendary and secret encounters`;
+ document.getElementById('meta').textContent=`Game v1.1 · Challenge Mode levels · ${D.steps.length} stops · ${nb} battles · ${nl} legendary and secret encounters`;
 }).catch(()=>{document.getElementById('status').textContent='The trainer data could not load. Reload the page to try again.'});
 }
 </script>
