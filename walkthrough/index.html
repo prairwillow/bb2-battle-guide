@@ -90,6 +90,13 @@ ol.todo{list-style:none;margin:0;padding:0;counter-reset:t}
 .items b{color:var(--tx);font-weight:500}
 .note{color:var(--mu);font-size:12px;margin-top:6px}
 .empty{color:var(--dim)}
+.also{color:var(--dim);font-size:12px;margin:-3px 0 8px}
+.st.pidx .n{min-width:22px}
+.pl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:5px 2px;border-bottom:1px solid var(--ln)}
+.pl>b{font-weight:600}
+.pl small{color:var(--dim);font-size:12px}
+.pls{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.pls .btn{font-size:12px;padding:2px 8px;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 /* team drawer */
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);background:var(--p1);border-left:1px solid var(--ln);box-shadow:-10px 0 30px #0008;transform:translateX(105%);transition:transform .18s;display:flex;flex-direction:column;z-index:20}
 #drawer.open{transform:none}
@@ -148,6 +155,7 @@ a.btn{text-decoration:none;color:var(--tx);white-space:nowrap}
  <a class="btn home" href="../" title="Back to the Battle Guide for Your BB2 Team">← Battle guide</a>
  <h1>BB2 after the Champion <small>· walkthrough · Challenge Mode teams</small></h1>
  <span class="sp1"></span>
+ <button class="btn" data-act="places" title="Every place in the game, A to Z">📍 Places A–Z</button>
  <input id="q" type="search" placeholder="Find a trainer, Pokémon, place…" aria-label="Search the walkthrough">
  <span class="prog" id="prog"></span>
 </header>
@@ -161,7 +169,7 @@ a.btn{text-decoration:none;color:var(--tx);white-space:nowrap}
 <script>
 {
 const KEY='bb2-walk:v1';
-let D=null, S={step:0,done:{},beaten:{}}, cur=null, openMon={}, tabSel={};
+let D=null, S={step:0,done:{},beaten:{}}, cur=null, openMon={}, tabSel={}, view='';
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object'){S=Object.assign(S,s)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
@@ -190,17 +198,18 @@ function legCard(n){const L=D.legs[n];if(!L)return `<div class="lg"><div class="
  ${L.rule?`<p>${esc(L.rule)}</p>`:''}</div></div>`}
 function stepBattles(st){const ids=[];for(const t of st.todo)for(const i of (t.ids||[]))ids.push(i);return ids.concat(st.ids||[])}
 function stepCount(st){let tot=0,dn=0;st.todo.forEach((t,i)=>{tot++;if(S.done[st.k+':'+i])dn++});for(const id of (st.ids||[])){tot++;if(S.beaten[id])dn++}return [dn,tot]}
-function renderMenu(){let h='',last=null;
+function renderMenu(){let h=`<button class="st pidx${view==='places'?' cur':''}" data-act="places"><span class="n">📍</span><span class="tt">All places A–Z</span><span class="ct">${D.places.length}</span></button>`,last=null;
  D.steps.forEach((st,i)=>{if(st.ch!==last){last=st.ch;const c=D.chapters.find(x=>x.k===st.ch)||{t:st.ch};h+=`<div class="ch">${esc(c.t)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</div>`}
   const [dn,tot]=stepCount(st);const nb=stepBattles(st).length,nl=st.todo.reduce((a,t)=>a+(t.legs||[]).length,0);
-  h+=`<button class="st${i===S.step?' cur':''}${tot&&dn===tot?' done':''}" data-act="go" data-i="${i}"><span class="n">${i+1}</span><span class="tt">${esc(st.t)}</span><span class="ct">${nb?'⚔'+nb:''}${nl?' ◓'+nl:''}</span></button>`});
+  h+=`<button class="st${i===S.step&&view!=='places'?' cur':''}${tot&&dn===tot?' done':''}" data-act="go" data-i="${i}"><span class="n">${i+1}</span><span class="tt">${esc(st.t)}</span><span class="ct">${nb?'⚔'+nb:''}${nl?' ◓'+nl:''}</span></button>`});
  $('#menu').innerHTML=h;const c=$('#menu .cur');if(c)c.scrollIntoView({block:'nearest'});
  let dn=0,tot=0;for(const st of D.steps){const r=stepCount(st);dn+=r[0];tot+=r[1]}
  $('#prog').innerHTML=`<b>${dn}</b>/${tot} done`}
-function renderStep(){const i=Math.max(0,Math.min(D.steps.length-1,S.step|0));S.step=i;const st=D.steps[i];
+function renderStep(){view='';const i=Math.max(0,Math.min(D.steps.length-1,S.step|0));S.step=i;const st=D.steps[i];
  const c=D.chapters.find(x=>x.k===st.ch)||{t:''};
  let h=`<div class="crumb">${esc(c.t)} · step ${i+1} of ${D.steps.length}</div><h2>${esc(st.t)}</h2>`;
  if(st.where&&st.where.length)h+=`<div class="where">${st.where.map(w=>`<span class="chip">📍 ${esc(w)}</span>`).join('')}</div>`;
+ if(st.also&&st.also.length)h+=`<div class="also">Also covered in this step: ${st.also.map(esc).join(' · ')}</div>`;
  if(st.go)h+=`<div class="go"><b>Getting there:</b> ${md(st.go)}</div>`;
  h+=`<div class="sec">Do this, in order</div><ol class="todo">`;
  st.todo.forEach((t,k)=>{const key=st.k+':'+k,ck=!!S.done[key];
@@ -211,6 +220,7 @@ function renderStep(){const i=Math.max(0,Math.min(D.steps.length-1,S.step|0));S.
  h+='</ol>';
  if(st.ids&&st.ids.length){h+=`<div class="sec">Other trainers here (${st.ids.length})</div><div class="note">Tick each one off in its team panel. Click a trainer for the full team.</div><div class="trs">${st.ids.map(trBtn).join('')}</div>`}
  if(st.items&&st.items.length){h+=`<div class="sec">Items to pick up here</div><ul class="items">${st.items.map(x=>`<li><b>${esc(x[0])}</b>: ${esc(x[1])}</li>`).join('')}</ul>`}
+ if(st.early&&st.early.length){h+=`<div class="sec">Earlier items here</div><div class="note">Listed in the creator's docs for before the Champion. Grab any you missed.</div><ul class="items">${st.early.map(x=>`<li><b>${esc(x[0])}</b>: ${esc(x[1])}</li>`).join('')}</ul>`}
  if(st.note)h+=`<p class="note">${md(st.note)}</p>`;
  h+=`<div class="navb">${i>0?`<button class="btn" data-act="go" data-i="${i-1}">← ${esc(D.steps[i-1].t)}</button>`:''}<span class="sp1"></span>${i<D.steps.length-1?`<button class="btn on" data-act="go" data-i="${i+1}">Next: ${esc(D.steps[i+1].t)} →</button>`:''}</div>`;
  h+=`<div class="foot">${esc(D.source)}<p class="cred">Made by <b>prairwillow</b>, who also made the <a href="../">Battle Guide for Your BB2 Team</a>. Spotted a mistake or a missing event? Message me on <a href="https://www.reddit.com/user/PrairWillow/" target="_blank" rel="me noopener">Reddit (u/PrairWillow)</a> or Discord (prairwillow), or <a href="https://github.com/prairwillow/bb2-battle-guide/issues" target="_blank" rel="noopener">open an issue on GitHub</a>.<br><a href="https://magickappy.github.io/boundless-black-2/" target="_blank" rel="noopener">Boundless Black 2</a> is made by magickappy; thank you, and thanks to everyone in its <a href="https://magickappy.github.io/boundless-black-2/credits/" target="_blank" rel="noopener">original project credits</a>. Trainer, team and encounter data comes from the <a href="https://pokemonboundlessblack2.com/" target="_blank" rel="noopener">Boundless Black 2 wiki</a>. This is an unofficial fan-made guide, not affiliated with or endorsed by Nintendo, Game Freak, Creatures, The Pokémon Company or the Boundless Black 2 team. Pokémon and all related names are trademarks of their respective owners. Your ticks are saved in this browser only.</p><p class="gc">Anonymous visit count by <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, no cookies.</p></div>`;
@@ -227,19 +237,27 @@ function renderDrawer(){const id=cur;if(!id){$('#drawer').classList.remove('open
   <div class="mvs">${(p.mv||[]).map(m=>`<div class="mv" style="background:var(--${m[1]},#555)">${esc(m[0])}</div>`).join('')}</div></div></div>`});
  if(b.b.length>1&&b.b.some(x=>x.st))h+=`<p class="note">Their team depends on the starter you chose.</p>`;
  h+='</div>';$('#drawer').innerHTML=h;$('#drawer').classList.add('open');$('#scrim').classList.add('on')}
+function placeRow(p){const [n,r,ii,note]=p;return `<div class="pl"><b>${esc(n)}</b>${note?`<small>${esc(note)}</small>`:''}<span class="pls">${ii.map(i=>`<button class="btn" data-act="go" data-i="${i}" title="${esc(D.steps[i].t)}">${i+1}. ${esc(D.steps[i].t)}</button>`).join('')}</span></div>`}
+function renderPlaces(){view='places';let h=`<div class="crumb">Index</div><h2>All places A–Z</h2><p class="note">Every place in the game (${D.places.length}), each with the step or steps that cover it. Gates and small rooms are included; a grey note means there is nothing to do there.</p>`,last=null;
+ for(const p of D.places){if(p[1]!==last){last=p[1];h+=`<div class="sec">${esc(last)}</div>`}h+=placeRow(p)}
+ $('#main').innerHTML=h;$('#main').scrollTop=0}
 function render(){renderMenu();renderStep();renderDrawer()}
 function search(q){q=q.trim().toLowerCase();const box=$('#main');if(!q){renderStep();return}
  const hits=[];D.steps.forEach((st,i)=>{const why=[];
-  if(st.t.toLowerCase().includes(q)||(st.where||[]).some(w=>w.toLowerCase().includes(q)))why.push('place');
+  if(st.t.toLowerCase().includes(q)||(st.where||[]).concat(st.also||[]).some(w=>w.toLowerCase().includes(q)))why.push('place');
+  if((st.go||'').toLowerCase().includes(q))why.push('getting there');
   if(st.todo.some(t=>t.x.toLowerCase().includes(q)))why.push('instructions');
   for(const id of stepBattles(st)){const b=B(id);if(!b)continue;if(b.n.toLowerCase().includes(q)||b.c.toLowerCase().includes(q))why.push('trainer '+b.n);
    else if(b.b.some(x=>x.m.some(p=>p.s.toLowerCase().includes(q))))why.push('uses '+b.b.flatMap(x=>x.m).find(p=>p.s.toLowerCase().includes(q)).s+' ('+b.n+')')}
   for(const t of st.todo)for(const n of (t.legs||[]))if(n.toLowerCase().includes(q))why.push('catch '+n);
   if((st.items||[]).some(x=>x[0].toLowerCase().includes(q)))why.push('item');
+  if((st.early||[]).some(x=>x[0].toLowerCase().includes(q)))why.push('earlier item');
   if(why.length)hits.push([i,why])});
- box.innerHTML=`<h2>Search: “${esc(q)}”</h2>${hits.length?hits.map(([i,w])=>`<button class="rs" data-act="go" data-i="${i}"><b>${i+1}. ${esc(D.steps[i].t)}</b><br><small>${esc([...new Set(w)].slice(0,6).join(' · '))}</small></button>`).join(''):'<p class="empty">Nothing found.</p>'}`}
+ const ph=D.places.filter(p=>p[0].toLowerCase().includes(q));
+ box.innerHTML=`<h2>Search: “${esc(q)}”</h2>${ph.length?`<div class="sec">Places</div>${ph.map(placeRow).join('')}<div class="sec">Steps</div>`:''}${hits.length?hits.map(([i,w])=>`<button class="rs" data-act="go" data-i="${i}"><b>${i+1}. ${esc(D.steps[i].t)}</b><br><small>${esc([...new Set(w)].slice(0,6).join(' · '))}</small></button>`).join(''):'<p class="empty">Nothing found.</p>'}`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
- if(a==='go'){S.step=+t.dataset.i;save();$('#q').value='';$('#menu').classList.remove('open');if(!cur)$('#scrim').classList.remove('on');renderMenu();renderStep()}
+ if(a==='go'){view='';S.step=+t.dataset.i;save();$('#q').value='';$('#menu').classList.remove('open');if(!cur)$('#scrim').classList.remove('on');renderMenu();renderStep()}
+ else if(a==='places'){$('#q').value='';$('#menu').classList.remove('open');if(!cur)$('#scrim').classList.remove('on');view='places';renderMenu();renderPlaces()}
  else if(a==='menu'){$('#menu').classList.add('open');$('#scrim').classList.add('on')}
  else if(a==='tr'){cur=t.dataset.id;renderDrawer()}
  else if(a==='close'){cur=null;renderDrawer()}
@@ -255,8 +273,8 @@ $('#scrim').addEventListener('click',()=>{cur=null;$('#menu').classList.remove('
 $('#q').addEventListener('input',e=>search(e.target.value));
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='checkbox')return;
  if(e.key==='Escape'){cur=null;$('#menu').classList.remove('open');renderDrawer();$('#scrim').classList.remove('on')}
- else if(e.key==='ArrowRight'&&!cur&&S.step<D.steps.length-1){S.step++;save();renderMenu();renderStep()}
- else if(e.key==='ArrowLeft'&&!cur&&S.step>0){S.step--;save();renderMenu();renderStep()}
+ else if(e.key==='ArrowRight'&&!cur&&S.step<D.steps.length-1){view='';S.step++;save();renderMenu();renderStep()}
+ else if(e.key==='ArrowLeft'&&!cur&&S.step>0){view='';S.step--;save();renderMenu();renderStep()}
  else if(e.key==='/'){e.preventDefault();$('#q').focus()}});
 fetch('walk.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(err=>{$('#load').textContent='Could not load the guide data: '+err});
 }
