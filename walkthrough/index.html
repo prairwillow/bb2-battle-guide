@@ -77,6 +77,8 @@ ol.todo{list-style:none;margin:0;padding:0;counter-reset:t}
 .tr .mt{color:var(--mu);font-size:11.5px;display:block;line-height:1.2}
 .tr .mn{display:flex;gap:0;margin-left:2px}
 .ms{display:inline-block;background-image:url(mons.png);background-repeat:no-repeat;image-rendering:pixelated;flex:none}
+.wn{white-space:nowrap}
+.wi{display:inline-block;width:22px;height:22px;margin:-4px 2px -6px 0;background-image:url(wild.png);background-repeat:no-repeat}
 .legs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:6px}
 .lg{display:grid;grid-template-columns:64px 1fr;gap:8px;background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:7px}
 .lg .pic{width:64px;height:64px;display:grid;place-items:center;background:#171a21;border-radius:8px;overflow:hidden}
@@ -174,7 +176,9 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='obj
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<em>$1</em>');
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<em>$1</em>').replace(/\[\[(.+?)\]\]/g,(m,n)=>wild(n));
+function wild(n){const c=D.wildspr[n];if(!c)return n;const k=22/D.wildCell;
+ return `<span class="wn"><i class="wi" style="background-size:${D.wildWH[0]*k}px ${D.wildWH[1]*k}px;background-position:-${c[0]*k}px -${c[1]*k}px"></i>${n}</span>`}
 const ty=t=>t?`<span class="ty" style="background:var(--${t},#666)">${esc(t)}</span>`:'';
 const KIND={story:'★',battle:'⚔',catch:'◓',gift:'🎁',item:'◆',event:'•',travel:'➜',shop:'$',info:'ℹ',boss:'♛',tip:'💡'};
 function B(id){return D.battles[id]||D.fac[id]}
@@ -246,7 +250,7 @@ function search(q){q=q.trim().toLowerCase();const box=$('#main');if(!q){renderSt
  const hits=[];D.steps.forEach((st,i)=>{const why=[];
   if(st.t.toLowerCase().includes(q)||(st.where||[]).concat(st.also||[]).some(w=>w.toLowerCase().includes(q)))why.push('place');
   if((st.go||'').toLowerCase().includes(q))why.push('getting there');
-  if(st.todo.some(t=>t.x.toLowerCase().includes(q)))why.push('instructions');
+  if(st.todo.some(t=>t.x.replace(/\[\[|\]\]/g,'').toLowerCase().includes(q)))why.push('instructions');
   for(const id of stepBattles(st)){const b=B(id);if(!b)continue;if(b.n.toLowerCase().includes(q)||b.c.toLowerCase().includes(q))why.push('trainer '+b.n);
    else if(b.b.some(x=>x.m.some(p=>p.s.toLowerCase().includes(q))))why.push('uses '+b.b.flatMap(x=>x.m).find(p=>p.s.toLowerCase().includes(q)).s+' ('+b.n+')')}
   for(const t of st.todo)for(const n of (t.legs||[]))if(n.toLowerCase().includes(q))why.push('catch '+n);
