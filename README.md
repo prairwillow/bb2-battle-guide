@@ -2,7 +2,7 @@
 
 **Open the guide: https://prairwillow.github.io/bb2-battle-guide/**
 
-A fan-made guide to every trainer battle in **Pokémon Boundless Black 2** (v1.0.9, Challenge Mode), in the order you meet them, from Aspertia City to Red and beyond. It checks your own team against each stop.
+A fan-made guide to every trainer battle in **Pokémon Boundless Black 2** (v1.1, Challenge Mode), in the order you meet them, from Aspertia City to Red and beyond. It checks your own team against each stop.
 
 Created by **prairwillow** ([Reddit: u/PrairWillow](https://www.reddit.com/user/PrairWillow/) · Discord: prairwillow).
 
@@ -12,7 +12,7 @@ A step-by-step guide to everything after the first Unova Champion (game v1.1.0),
 
 ## What it does
 
-- **Every battle, in route order:** 66 stops, all 771 Challenge Mode battles, with each stop's level cap. Click a trainer to see their team: Pokémon, level, held item, ability, and (optionally) moves and natures.
+- **Every battle, in route order:** 66 stops, all 816 Challenge Mode battles, with each stop's level cap. Click a trainer to see their team: Pokémon, level, held item, ability, and (optionally) moves and natures.
 - **Starter filter:** shows the rival teams for the starter you picked.
 - **Come back later:** trainers tuned for a later level cap, like the over-levelled ones past waterfalls, are shown where you find them, with the stop where you should fight them.
 - **Legendary and secret encounters:** 113 of them, placed at the point in the story where you can get them.
